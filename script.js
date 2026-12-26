@@ -10,6 +10,14 @@ document.addEventListener("DOMContentLoaded", () => {
         let index = slides.findIndex((el) => el.classList.contains("attiva"));
         if (index < 0) index = 0;
 
+        let timerId = null;
+
+        function restartTimer() {
+            if (intervalMs <= 0) return;
+            if (timerId) clearInterval(timerId);
+            timerId = setInterval(() => render(index + 1), intervalMs);
+        }
+
         function render(nextIndex) {
             index = (nextIndex + slides.length) % slides.length;
             slides.forEach((slide, i) => {
@@ -20,6 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
             dots.forEach((dot, i) => {
                 dot.classList.toggle("attivo", i === index);
             });
+            restartTimer();
         }
 
         if (prevBtn) {
@@ -33,10 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         render(index);
-
-        if (intervalMs > 0) {
-            setInterval(() => render(index + 1), intervalMs);
-        }
 
         return {
             plus: (n) => render(index + n),
