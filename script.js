@@ -24,6 +24,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 const active = i === index;
                 slide.classList.toggle("attiva", active);
                 slide.style.display = active ? "block" : "none";
+                slide.classList.remove("fade");
+                if (active) {
+                    void slide.offsetWidth;
+                    slide.classList.add("fade");
+                }
             });
             dots.forEach((dot, i) => {
                 dot.classList.toggle("attivo", i === index);
