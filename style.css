@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -187,12 +188,18 @@ nav a:focus-visible {
 }
 
 .fade {
-    animation: fade 1.2s;
+    animation: fade 0.5s ease;
 }
 
 @keyframes fade {
     from { opacity: 0.45; }
     to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade {
+        animation: none;
+    }
 }
 
 /* =========================
