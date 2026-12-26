@@ -1,37 +1,54 @@
-let slideIndex = 1;
+document.addEventListener("DOMContentLoaded", () => {
+    let slideIndex = 1;
 
-showDivs(slideIndex);
+    function getSlides() {
+        const recensioni = document.querySelectorAll(".recensione");
+        return recensioni.length ? recensioni : document.querySelectorAll(".mySlides");
+    }
 
-// Pulsanti precedente e successivo
-function plusSlides(n) {
-  showDivs(slideIndex += n);
-}
+    function getDots() {
+        return document.querySelectorAll(".recensioni-indicatori .indicatore");
+    }
 
-// Pallini per scegliere una recensione
-function currentSlide(n) {
-  showDivs(slideIndex = n);
-}
+    // Pulsanti precedente e successivo
+    window.plusSlides = function (n) {
+        showDivs(slideIndex + n);
+    };
 
-// Mostra la recensione selezionata
-function showDivs(n) {
-  const slides = document.querySelectorAll(".mySlides");
+    // Pallini per scegliere una recensione
+    window.currentSlide = function (n) {
+        showDivs(n);
+    };
 
-  if (n > slides.length) {
-    slideIndex = 1;
-  }
+    // Mostra la recensione selezionata
+    function showDivs(n) {
+        const slides = getSlides();
+        const dots = getDots();
+        if (!slides.length) return;
 
-  if (n < 1) {
-    slideIndex = slides.length;
-  }
+        if (n > slides.length) {
+            slideIndex = 1;
+        } else if (n < 1) {
+            slideIndex = slides.length;
+        } else {
+            slideIndex = n;
+        }
 
-  slides.forEach(slide => {
-    slide.style.display = "none";
-  });
+        slides.forEach((slide, i) => {
+            const attiva = i === slideIndex - 1;
+            slide.classList.toggle("attiva", attiva);
+            slide.style.display = attiva ? "block" : "none";
+        });
 
-  slides[slideIndex - 1].style.display = "block";
-}
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("attivo", i === slideIndex - 1);
+        });
+    }
 
-// Cambia recensione automaticamente ogni 4 secondi
-setInterval(function() {
-  plusSlides(1);
-}, 4000);
+    showDivs(slideIndex);
+
+    // Cambia recensione automaticamente ogni 4 secondi
+    setInterval(() => {
+        window.plusSlides(1);
+    }, 4000);
+});
