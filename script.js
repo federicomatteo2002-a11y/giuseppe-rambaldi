@@ -1,54 +1,109 @@
 document.addEventListener("DOMContentLoaded", () => {
-    let slideIndex = 1;
+    function setupSlider({ slidesSel, prevSel, nextSel, dotsSel, intervalMs = 0 }) {
+        const slides = Array.from(document.querySelectorAll(slidesSel));
+        const prevBtn = document.querySelector(prevSel);
+        const nextBtn = document.querySelector(nextSel);
+        const dots = Array.from(document.querySelectorAll(dotsSel));
 
-    function getSlides() {
-        const recensioni = document.querySelectorAll(".recensione");
-        return recensioni.length ? recensioni : document.querySelectorAll(".mySlides");
-    }
+        if (!slides.length) return null;
 
-    function getDots() {
-        return document.querySelectorAll(".recensioni-indicatori .indicatore");
-    }
+        let index = slides.findIndex((el) => el.classList.contains("attiva"));
+        if (index < 0) index = 0;
 
-    // Pulsanti precedente e successivo
-    window.plusSlides = function (n) {
-        showDivs(slideIndex + n);
-    };
-
-    // Pallini per scegliere una recensione
-    window.currentSlide = function (n) {
-        showDivs(n);
-    };
-
-    // Mostra la recensione selezionata
-    function showDivs(n) {
-        const slides = getSlides();
-        const dots = getDots();
-        if (!slides.length) return;
-
-        if (n > slides.length) {
-            slideIndex = 1;
-        } else if (n < 1) {
-            slideIndex = slides.length;
-        } else {
-            slideIndex = n;
+        function render(nextIndex) {
+            index = (nextIndex + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+                const active = i === index;
+                slide.classList.toggle("attiva", active);
+                slide.style.display = active ? "block" : "none";
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("attivo", i === index);
+            });
         }
 
-        slides.forEach((slide, i) => {
-            const attiva = i === slideIndex - 1;
-            slide.classList.toggle("attiva", attiva);
-            slide.style.display = attiva ? "block" : "none";
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => render(index - 1));
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => render(index + 1));
+        }
+        dots.forEach((dot, i) => {
+            dot.addEventListener("click", () => render(i));
         });
 
-        dots.forEach((dot, i) => {
-            dot.classList.toggle("attivo", i === slideIndex - 1);
-        });
+        render(index);
+
+        if (intervalMs > 0) {
+            setInterval(() => render(index + 1), intervalMs);
+        }
+
+        return {
+            plus: (n) => render(index + n),
+            goTo: (n) => render(n - 1)
+        };
     }
 
-    showDivs(slideIndex);
+    // 1. Slideshow principale
+    setupSlider({
+        slidesSel: ".slideshow .slide",
+        prevSel: ".slideshow-precedente",
+        nextSel: ".slideshow-successiva",
+        dotsSel: ".slideshow-indicatori .slideshow-indicatore",
+        intervalMs: 5000
+    });
 
-    // Cambia recensione automaticamente ogni 4 secondi
-    setInterval(() => {
-        window.plusSlides(1);
-    }, 4000);
+    // 2. Carosello recensioni
+    const reviewsApi = setupSlider({
+        slidesSel: ".recensioni-slider .recensione",
+        prevSel: ".recensione-precedente",
+        nextSel: ".recensione-successiva",
+        dotsSel: ".recensioni-indicatori .indicatore",
+        intervalMs: 4000
+    });
+
+    window.plusSlides = (n) => {
+        if (reviewsApi) reviewsApi.plus(n);
+    };
+    window.currentSlide = (n) => {
+        if (reviewsApi) reviewsApi.goTo(n);
+    };
+
+    // 3. Lightbox galleria
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("foto-lightbox");
+    const closeBtn = document.getElementById("chiudi-lightbox");
+    const photos = document.querySelectorAll(".foto-apribile");
+
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove("aperta", "attiva");
+    }
+
+    photos.forEach((img) => {
+        img.addEventListener("click", () => {
+            if (!lightbox || !lightboxImg) return;
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || "Foto ingrandita";
+            lightbox.classList.add("aperta");
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+    if (lightbox) {
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+    });
+
+    // 4. Torna su
+    const backToTop = document.getElementById("torna-su");
+    if (backToTop) {
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
 });
