@@ -2,12 +2,16 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    line-height: 1.5;
-    color: #222;
-    background-color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+    color: #f3f3f3;
+    background-color: #111111;
 }
 
 a {
@@ -15,76 +19,51 @@ a {
     text-decoration: none;
 }
 
+/* =========================
+   HEADER & NAVBAR
+========================= */
+
 header {
-    padding: 24px;
-    background-color: #fff;
+    padding: 28px 20px 18px;
+    text-align: center;
+    background-color: #111111;
 }
 
 h1 {
-    font-size: 50px;
-    color: orange;
-    margin: 0 0 8px;
+    margin: 0 0 10px;
+    font-size: 42px;
+    font-weight: 700;
+    color: #f2b729;
 }
 
-h2 {
-    font-size: 30px;
-    color: red;
-    margin: 0 0 16px;
+header p {
+    margin: 4px 0;
+    color: #d6d6d6;
+    font-size: 16px;
 }
-
-h3 {
-    margin: 0 0 8px;
-}
-
-.sottotitolo {
-    margin: 0 0 6px;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #666;
-}
-
-.titolo-sezione {
-    margin-bottom: 24px;
-}
-
-/* =========================
-   NAVBAR
-========================= */
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding: 12px 24px;
-    border-top: 1px solid #ddd;
-    border-bottom: 1px solid #ddd;
-    background-color: #fff;
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 16px;
+    background-color: #181818;
+    border-bottom: 1px solid #2b2b2b;
+}
+
+nav a {
+    color: #f2f2f2;
+    font-size: 15px;
+    font-weight: 500;
 }
 
 nav a:hover,
 nav a:focus-visible {
-    color: #c62828;
-    text-decoration: underline;
-}
-
-/* =========================
-   SEZIONI BASE
-========================= */
-
-section {
-    padding: 36px 24px;
-}
-
-#pizze {
-    background-color: #fff8dc;
-}
-
-#contatti {
-    background-color: #e6f2ff;
+    color: #f2b729;
 }
 
 /* =========================
@@ -94,7 +73,7 @@ section {
 .slideshow {
     position: relative;
     overflow: hidden;
-    background-color: #111;
+    background-color: #0d0d0d;
 }
 
 .slide {
@@ -108,24 +87,42 @@ section {
 
 .slide img {
     width: 100%;
-    height: 400px;
+    height: 460px;
     object-fit: cover;
     display: block;
+    filter: brightness(0.68);
 }
 
 .slideshow-testo {
     position: absolute;
-    left: 24px;
-    bottom: 32px;
-    color: #fff;
-    background-color: rgba(0, 0, 0, 0.55);
-    padding: 16px 20px;
-    border-radius: 6px;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 56px;
+    pointer-events: none;
+}
+
+.slideshow-testo p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f2b729;
+    font-weight: 700;
 }
 
 .slideshow-testo h2 {
-    color: #fff;
-    margin: 4px 0;
+    margin: 0 0 8px;
+    font-size: 42px;
+    color: #ffffff;
+}
+
+.slideshow-testo span {
+    font-size: 17px;
+    color: #ececec;
 }
 
 .slideshow-precedente,
@@ -133,28 +130,32 @@ section {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
     border: none;
-    padding: 10px 14px;
+    background-color: rgba(20, 20, 20, 0.72);
+    color: #ffffff;
+    font-size: 22px;
     cursor: pointer;
-    font-size: 18px;
 }
 
 .slideshow-precedente {
-    left: 12px;
+    left: 14px;
 }
 
 .slideshow-successiva {
-    right: 12px;
+    right: 14px;
 }
 
 .slideshow-indicatori {
     position: absolute;
-    bottom: 12px;
-    right: 24px;
+    left: 0;
+    right: 0;
+    bottom: 18px;
     display: flex;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
 }
 
 .slideshow-indicatore,
@@ -163,23 +164,60 @@ section {
     height: 12px;
     border-radius: 50%;
     border: none;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: #666666;
     cursor: pointer;
+    padding: 0;
 }
 
 .slideshow-indicatore.attivo,
 .indicatore.attivo {
-    background-color: #fff;
+    background-color: #f2b729;
 }
 
 .fade {
-    animation-name: fade;
-    animation-duration: 1.5s;
+    animation: fade 1.2s;
 }
 
 @keyframes fade {
-    from { opacity: 0.4; }
+    from { opacity: 0.45; }
     to { opacity: 1; }
+}
+
+/* =========================
+   SEZIONI & TITOLI
+========================= */
+
+section {
+    padding: 48px 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.titolo-sezione {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.sottotitolo {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f2b729;
+}
+
+h2 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #f2b729;
 }
 
 /* =========================
@@ -188,18 +226,22 @@ section {
 
 .nostra-pizza {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 28px;
-    align-items: start;
+}
+
+.nostra-pizza-testo p {
+    color: #d6d6d6;
 }
 
 .bottone-pizza {
     display: inline-block;
     margin-top: 12px;
-    padding: 10px 18px;
-    background-color: #c62828;
-    color: #fff;
-    border-radius: 4px;
+    padding: 12px 22px;
+    border-radius: 6px;
+    background-color: #f2b729;
+    color: #111111;
+    font-weight: 700;
 }
 
 .nostra-pizza-fasi,
@@ -207,31 +249,41 @@ section {
 .discover-griglia,
 .contatti-griglia {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
 }
 
 .fase-pizza,
 .perche-card,
 .discover-card,
 .contatto {
-    border: 1px solid #e2e2e2;
-    border-radius: 8px;
-    padding: 18px;
-    background-color: #fff;
+    background-color: #171717;
+    border: 1px solid #2b2b2b;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
 }
 
 .fase-pizza span,
 .perche-card span,
 .discover-card span {
     display: inline-block;
-    font-weight: bold;
-    color: #c62828;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #f2b729;
+}
+
+.fase-pizza p,
+.perche-card p,
+.discover-card p,
+.contatto p {
+    margin: 0;
+    color: #bdbdbd;
 }
 
 .discover-card:hover {
-    border-color: #c62828;
+    border-color: #f2b729;
 }
 
 /* =========================
@@ -245,17 +297,20 @@ section {
 }
 
 .foto-galleria {
-    border-radius: 8px;
+    background-color: #171717;
+    border: 1px solid #2b2b2b;
+    border-radius: 12px;
     overflow: hidden;
-    background-color: #f4f4f4;
+    min-height: 240px;
 }
 
 .foto-galleria img {
     width: 100%;
-    height: 200px;
+    height: 240px;
     object-fit: cover;
     display: block;
     cursor: pointer;
+    color: #ffffff;
 }
 
 /* =========================
@@ -264,10 +319,11 @@ section {
 
 .recensioni-slider {
     position: relative;
-    border: 1px solid #e2e2e2;
-    border-radius: 8px;
-    padding: 28px 56px;
-    background-color: #fafafa;
+    background-color: #171717;
+    border: 1px solid #2b2b2b;
+    border-radius: 12px;
+    padding: 44px 72px;
+    text-align: center;
 }
 
 .recensione {
@@ -278,40 +334,48 @@ section {
     display: block;
 }
 
+.recensione p {
+    margin: 0 0 18px;
+    font-style: italic;
+    font-size: 19px;
+    color: #f1f1f1;
+}
+
+.recensione h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #f2b729;
+}
+
 .recensione-precedente,
 .recensione-successiva {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: #222;
-    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
     border: none;
-    width: 36px;
-    height: 36px;
+    background-color: #f2b729;
+    color: #111111;
+    font-size: 22px;
+    font-weight: 700;
     cursor: pointer;
 }
 
 .recensione-precedente {
-    left: 12px;
+    left: 16px;
 }
 
 .recensione-successiva {
-    right: 12px;
+    right: 16px;
 }
 
 .recensioni-indicatori {
     display: flex;
     justify-content: center;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.recensioni-indicatori .indicatore {
-    background-color: #ccc;
-}
-
-.recensioni-indicatori .indicatore.attivo {
-    background-color: #c62828;
+    gap: 10px;
+    margin-top: 20px;
 }
 
 /* =========================
@@ -322,8 +386,8 @@ section {
     display: none;
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.85);
     z-index: 100;
+    background-color: rgba(0, 0, 0, 0.9);
     align-items: center;
     justify-content: center;
     padding: 24px;
@@ -335,20 +399,20 @@ section {
 }
 
 .lightbox img {
-    max-width: 90vw;
+    max-width: 92vw;
     max-height: 85vh;
     object-fit: contain;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .chiudi-lightbox {
     position: absolute;
-    top: 20px;
-    right: 28px;
+    top: 18px;
+    right: 24px;
     background: transparent;
-    color: #fff;
     border: none;
-    font-size: 36px;
+    color: #ffffff;
+    font-size: 38px;
     cursor: pointer;
 }
 
@@ -357,69 +421,77 @@ section {
 ========================= */
 
 footer {
-    background-color: #1c1c1c;
-    color: #f1f1f1;
-    padding: 36px 24px 18px;
+    background-color: #111111;
+    border-top: 1px solid #262626;
+    padding: 44px 20px 24px;
 }
 
 .footer-contenuto {
+    max-width: 1120px;
+    margin: 0 auto 28px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 24px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+}
+
+.footer-colonna p {
+    margin: 0 0 10px;
+    color: #b5b5b5;
 }
 
 .footer-colonna a {
     display: block;
-    margin-bottom: 6px;
-    color: #ddd;
+    margin-bottom: 10px;
+    color: #d6d6d6;
 }
 
 .footer-colonna a:hover {
-    color: #fff;
-    text-decoration: underline;
+    color: #f2b729;
 }
 
 .footer-fondo {
-    border-top: 1px solid #333;
-    padding-top: 14px;
-    font-size: 14px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-top: 18px;
+    border-top: 1px solid #262626;
     text-align: center;
-    color: #bbb;
+    font-size: 14px;
+    color: #9e9e9e;
 }
 
 #torna-su {
     position: fixed;
-    right: 20px;
+    left: 50%;
     bottom: 20px;
-    width: 44px;
-    height: 44px;
+    transform: translateX(-50%);
+    z-index: 50;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     border: none;
-    background-color: #c62828;
-    color: #fff;
+    background-color: #ffffff;
+    color: #111111;
     font-size: 20px;
+    font-weight: 700;
     cursor: pointer;
-    z-index: 30;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
 
-@media (max-width: 800px) {
-    .nostra-pizza {
+@media (max-width: 768px) {
+    .galleria-griglia {
         grid-template-columns: 1fr;
     }
-}
 
-@media (max-width: 600px) {
-    .galleria-griglia {
-        grid-template-columns: repeat(2, 1fr);
+    .slide img {
+        height: 360px;
     }
 
-    h1 {
-        font-size: 36px;
+    .recensioni-slider {
+        padding: 36px 58px;
     }
 }
 
