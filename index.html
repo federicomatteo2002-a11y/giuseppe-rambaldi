@@ -1,950 +1,238 @@
-<!doctype html>
-<html lang="it">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
+    <!-- Meta charset tag from W3C -->
     <meta charset="utf-8">
+    <!-- Responsive meta viewport tag from W3C, adapted with Google Gemini -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pizzeria 7</title>
-
-    <link href="./style.css" rel="stylesheet" type="text/css">
+    <!-- Page title for Returns & Delivery, adapted with Google Gemini -->
+    <title>Returns &amp; Delivery | Giuseppe Rambaldi</title>
+    <!-- Local stylesheet link tag from W3C, adapted with Google Gemini -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome stylesheet link suggested with Google Gemini -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Favicon link tag from W3C, adapted with Google Gemini -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
 </head>
 
-<body>
+<body id="top">
+    <!-- The doctype tag, the head tag and the body tag come from W3C -->
 
-<header>
-    <h1>Pizzeria 7</h1>
-    <p>Pizza artigianale appena sfornata. Attivi 24h.</p>
-    <p>Sentiti come a casa.</p>
-</header>
-
-
-<!-- =========================
-     NAVBAR
-========================= -->
-
-<nav>
-    <a href="index.html">Home</a>
-    <a href="#menu">Menu</a>
-    <a href="#pizzeria">La pizzeria</a>
-    <a href="#galleria">Galleria</a>
-    <a href="#contatti">Contatti</a>
-</nav>
-
-
-<!-- =========================
-     SLIDESHOW
-========================= -->
-
-<section class="slideshow">
-
-    <div class="slide attiva">
-
-        <img
-            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1600&q=80"
-            alt="Pizza Margherita">
-
-        <div class="slideshow-testo">
-            <p>BENVENUTI</p>
-            <h2>Pizzeria 7</h2>
-            <span>Ristorante - Pizzeria</span>
+    <!-- class site top created by Gemini -->
+    <header class="site-top">
+        <!-- Top light bar with brand name -->
+        <div class="brand-bar">
+            <a href="index.html" class="brand-logo">GIUSEPPE RAMBALDI</a>
+            <div class="brand-utils">
+                <a href="stores.html" aria-label="Stores">Stores</a>
+                <a href="account.html" aria-label="Account">Account</a>
+            </div>
         </div>
 
-    </div>
+        <!-- Top black announcement bar -->
+        <!-- Moving announcement bar ticker created with Google Gemini -->
+        <div class="announcement-bar" role="region" aria-label="Announcements">
+            <div class="announcement-controls">
+                <span class="announcement-counter" id="announcementCounter">1 / 2</span>
+                <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+                <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+            </div>
 
-
-    <div class="slide">
-
-        <img
-            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1600&q=80"
-            alt="Pizza artigianale">
-
-        <div class="slideshow-testo">
-            <p>TRADIZIONE E QUALITÀ</p>
-            <h2>La nostra pizza</h2>
-            <span>Ingredienti scelti e passione</span>
+            <div class="announcement-viewport">
+                <div class="announcement-marquee">
+                    <p class="announcement-text" id="announcementText">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                    <p class="announcement-text" aria-hidden="true">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                </div>
+            </div>
         </div>
+    </header>
+    <!-- End of the site top -->
 
+    <!-- Sticky wrapper div created with Google Gemini to keep the navigation bar pinned on scroll -->
+    <div class="div1">
+        <!-- Navigation bar adapted from W3C with Google Gemini -->
+        <nav class="navigationbar" aria-label="Main navigation">
+            <div class="navigation-left">
+                <span aria-hidden="true">&#9776;</span>
+                <a href="collections.html" aria-label="Open menu">Menu</a>
+            </div>
+
+            <div class="navigation-center">
+                <span aria-hidden="true">&#8981;</span>
+                <a href="#searchOverlay" id="openSearchLink" aria-label="Open search">Search</a>
+            </div>
+
+            <div class="navigation-right">
+                <a href="contacts.html" aria-label="Contacts">Contacts</a>
+                <i class="fa fa-shopping-bag" aria-label="Shopping bag" role="img"></i>
+            </div>
+        </nav>
     </div>
 
+    <!-- Search overlay adapted from Stack Overflow with Google Gemini -->
+    <div class="search-overlay" id="searchOverlay" hidden>
+        <div class="search-panel-inner">
+            <div class="search-top">
+                <h2>What are you looking for?</h2>
+                <button type="button" id="closeSearch">Close</button>
+            </div>
 
-    <div class="slide">
+            <form id="searchForm" onsubmit="return false;">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search return eligibility, shipping, or items"
+                >
+            </form>
 
-        <img
-            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80"
-            alt="Pizza">
+            <div class="brand-tabs" id="brandTabs">
+                <button type="button" class="active" data-brand="ALL">ALL</button>
+                <button type="button" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
+                <button type="button" data-brand="ATELIER">ATELIER</button>
+                <button type="button" data-brand="STUDIO">STUDIO</button>
+            </div>
 
-        <div class="slideshow-testo">
-            <p>SCOPRI IL NOSTRO MENU</p>
-            <h2>Pizza per tutti</h2>
-            <span>Gusto, semplicità e qualità</span>
+            <div class="products-grid" id="productsGrid"></div>
+
+            <!-- Dedicated Returns & Delivery gallery inside search overlay created with Google Gemini -->
+            <section class="search-gallery" aria-label="Returns and delivery search gallery">
+                <div class="search-gallery__header">
+                    <h3 class="search-gallery__title">Returns &amp; Packaging Gallery</h3>
+                    <p class="search-gallery__status">Orders 17/11/2026–23/12/2026 returnable until 12/01/2027</p>
+                </div>
+                <div class="search-gallery__grid">
+                    <a href="returns.html" class="search-gallery__card">
+                        <div class="search-gallery__media">
+                            <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&amp;fit=crop&w=900&amp;q=80"
+                                alt="Wrapped gift box tied with ribbon on a clean surface" class="search-gallery__img-main" loading="lazy">
+                            <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&amp;q=80&w=800&h=960&fit=crop"
+                                alt="Structured leather handbag displayed on a neutral backdrop" class="search-gallery__img-hover" loading="lazy">
+                        </div>
+                        <div class="search-gallery__meta">
+                            <span class="search-gallery__brand">GIUSEPPE RAMBALDI</span>
+                            <span class="search-gallery__name">Wrapped Box &amp; Leather Bag</span>
+                        </div>
+                    </a>
+                    <a href="contacts.html" class="search-gallery__card">
+                        <div class="search-gallery__media">
+                            <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&amp;q=80&w=800&h=960&fit=crop"
+                                alt="Women's heeled shoes photographed from the side on a clean backdrop" class="search-gallery__img-main" loading="lazy">
+                            <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&amp;q=80&w=800&h=960&fit=crop"
+                                alt="Men's dark leather dress shoes photographed from the front" class="search-gallery__img-hover" loading="lazy">
+                        </div>
+                        <div class="search-gallery__meta">
+                            <span class="search-gallery__brand">STUDIO</span>
+                            <span class="search-gallery__name">Women &amp; Men Footwear</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
         </div>
-
     </div>
 
-
-    <button
-        class="slideshow-precedente"
-        aria-label="Slide precedente">
-        &#10094;
-    </button>
-
-    <button
-        class="slideshow-successiva"
-        aria-label="Slide successiva">
-        &#10095;
-    </button>
-
-
-    <div class="slideshow-indicatori">
-
-        <button
-            class="slideshow-indicatore attivo"
-            aria-label="Vai alla slide 1">
-        </button>
-
-        <button
-            class="slideshow-indicatore"
-            aria-label="Vai alla slide 2">
-        </button>
-
-        <button
-            class="slideshow-indicatore"
-            aria-label="Vai alla slide 3">
-        </button>
-
+    <!-- Hero section adapted from W3C with Google Gemini -->
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&amp;fit=crop&w=900&amp;q=80"
+            alt="Gift box wrapped with ribbon on a minimal light surface">
+        <div class="hero-text">
+            <h1>Returns &amp; Delivery</h1>
+            <p>Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027</p>
+            <a href="contacts.html" class="hero-cta">Request Return Assistance</a>
+        </div>
     </div>
 
-</section>
+    <!-- Clickable part with title and arrow; details/summary from W3C and adapted with Google Gemini -->
+    <details>
+        <summary>Return window &amp; shipping details</summary>
+        <div class="dropdown-content">
+            <ul class="dropdown-list">
+                <li><a href="returns.html">Holiday Return Window: 17/11/2026–23/12/2026 until 12/01/2027</a></li>
+                <li><a href="returns.html">Standard Delivery: 2–4 business days with tracking</a></li>
+                <li><a href="contacts.html">Contact Client Care for Return Label</a></li>
+            </ul>
+        </div>
+    </details>
 
-
-<main>
-
-
-<!-- =========================
-     LA NOSTRA PIZZA
-========================= -->
-
-<section class="nostra-pizza" id="pizzeria">
-
-    <div class="nostra-pizza-testo">
-
-        <p class="sottotitolo">LA NOSTRA PASSIONE</p>
-
-        <h2>La nostra pizza</h2>
+    <!-- Return and delivery details created with Google Gemini -->
+    <section class="recommended-bar" aria-labelledby="returns-policy-heading">
+        <div class="recommended-header">
+            <h2 id="returns-policy-heading" class="recommended-title">Shipping &amp; Return Terms</h2>
+            <a href="account.html" class="recommended-more">View Orders</a>
+        </div>
 
         <p>
-            Prepariamo ogni pizza con ingredienti selezionati,
-            un impasto curato e tutta la passione per la tradizione.
+            Standard courier delivery ships within 2–4 business days with full tracking. Items must be returned unused,
+            in original condition with intact tags and packaging. For orders placed between 17/11/2026 and 23/12/2026,
+            return requests are accepted until 12/01/2027. Refunds are issued to the original payment method once
+            inspection is completed.
         </p>
+    </section>
 
-        <p>
-            Dalla preparazione dell'impasto alla cottura,
-            ogni fase viene seguita con attenzione per portare
-            in tavola una pizza semplice, genuina e gustosa.
-        </p>
+    <!-- Horizontal divider tag from W3C, adapted with Google Gemini -->
+    <hr>
 
-        <a href="#pizze" class="bottone-pizza">
-            Scopri le nostre pizze
-        </a>
+    <!-- Footer columns created with Google Gemini; Bags link updated to bags.html with Google Gemini -->
+    <section class="footer-columns" aria-label="Site sections">
+        <div class="footer-col">
+            <h2>Collections</h2>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="bags.html">Bags</a>
+            <a href="collections.html">All Collections</a>
+        </div>
+        <div class="footer-col">
+            <h2>Experience</h2>
+            <a href="home-objects.html">Home &amp; Objects</a>
+            <a href="stores.html">Boutiques &amp; Stores</a>
+            <a href="account.html">Account</a>
+        </div>
+        <div class="footer-col">
+            <h2>Client Care</h2>
+            <a href="contacts.html">Contacts</a>
+            <a href="returns.html">Returns &amp; Delivery</a>
+        </div>
+        <div class="footer-col">
+            <h2>Giuseppe Rambaldi</h2>
+            <a href="presentation.html">Presentation</a>
+            <a href="index.html">Homepage</a>
+        </div>
+    </section>
 
+    <hr>
+
+    <!-- Social and payment bar adapted from W3C with Google Gemini -->
+    <div class="top-bar">
+        <div class="social-icons">
+            <p>Follow us on:</p>
+            <i class="fa fa-facebook-f" aria-label="Facebook" role="img"></i>
+            <i class="fa fa-instagram" aria-label="Instagram" role="img"></i>
+            <i class="fa fa-youtube-play" aria-label="YouTube" role="img"></i>
+        </div>
+
+        <div class="payment-icons">
+            <i class="fa fa-cc-paypal" aria-label="PayPal" role="img"></i>
+            <i class="fa fa-cc-mastercard" aria-label="Mastercard" role="img"></i>
+            <i class="fa fa-cc-visa" aria-label="Visa" role="img"></i>
+        </div>
     </div>
 
+    <!-- Footer element adapted from W3C with Google Gemini -->
+    <footer class="footer">
+        Copyright &copy; 2026 Giuseppe Rambaldi - All rights reserved
+    </footer>
 
-    <div class="nostra-pizza-fasi">
-
-        <div class="fase-pizza">
-            <span>01</span>
-            <h3>Impasto artigianale</h3>
-            <p>
-                Un impasto preparato con cura per ottenere
-                una pizza leggera e fragrante.
-            </p>
-        </div>
-
-        <div class="fase-pizza">
-            <span>02</span>
-            <h3>Ingredienti selezionati</h3>
-            <p>
-                Scegliamo ingredienti semplici e di qualità
-                per valorizzare ogni pizza.
-            </p>
-        </div>
-
-        <div class="fase-pizza">
-            <span>03</span>
-            <h3>Cottura</h3>
-            <p>
-                La cottura viene seguita con attenzione
-                per ottenere il giusto equilibrio.
-            </p>
-        </div>
-
-        <div class="fase-pizza">
-            <span>04</span>
-            <h3>Servita con cura</h3>
-            <p>
-                Ogni pizza arriva a tavola appena sfornata,
-                pronta per essere gustata.
-            </p>
-        </div>
-
+    <!-- Return banner created with Google Gemini -->
+    <div class="return-banner">
+        <a href="#top">Get back to the top</a>
     </div>
 
-</section>
-
-
-<!-- =========================
-     PERCHÉ SCEGLIERE PIZZERIA 7
-========================= -->
-
-<section class="perche-noi">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">PERCHÉ SCEGLIERCI</p>
-
-        <h2>Perché Pizzeria 7?</h2>
-
-    </div>
-
-
-    <div class="perche-noi-griglia">
-
-        <div class="perche-card">
-
-            <span>01</span>
-
-            <h3>Impasto artigianale</h3>
-
-            <p>
-                Prepariamo il nostro impasto con cura
-                per ottenere una pizza fragrante e gustosa.
-            </p>
-
-        </div>
-
-
-        <div class="perche-card">
-
-            <span>02</span>
-
-            <h3>Ingredienti selezionati</h3>
-
-            <p>
-                Scegliamo ingredienti di qualità
-                per valorizzare il sapore di ogni pizza.
-            </p>
-
-        </div>
-
-
-        <div class="perche-card">
-
-            <span>03</span>
-
-            <h3>Pizza appena sfornata</h3>
-
-            <p>
-                Ogni pizza viene preparata e servita
-                appena sfornata, per gustarla al meglio.
-            </p>
-
-        </div>
-
-
-        <div class="perche-card">
-
-            <span>04</span>
-
-            <h3>Passione e tradizione</h3>
-
-            <p>
-                Uniamo la tradizione della pizza alla voglia
-                di offrire un'esperienza semplice e genuina.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     MENU
-========================= -->
-
-<section class="discover" id="menu">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">IL NOSTRO MENU</p>
-
-        <h2>Scopri il menu</h2>
-
-    </div>
-
-
-    <div class="discover-griglia">
-
-        <a href="#pizze" class="discover-card">
-            <span>01</span>
-            <h3>Pizze</h3>
-            <p>
-                Le nostre pizze preparate con ingredienti selezionati.
-            </p>
-        </a>
-
-        <a href="#secondi" class="discover-card">
-            <span>02</span>
-            <h3>Secondi</h3>
-            <p>
-                Fritti, patatine e specialità da condividere.
-            </p>
-        </a>
-
-        <a href="#bevande" class="discover-card">
-            <span>03</span>
-            <h3>Bevande</h3>
-            <p>
-                Acqua, bibite e birra artigianale.
-            </p>
-        </a>
-
-        <a href="#dolci" class="discover-card">
-            <span>04</span>
-            <h3>Dolci</h3>
-            <p>
-                Un dolce finale per concludere il tuo pasto.
-            </p>
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     PIZZE
-========================= -->
-
-<section class="discover" id="pizze">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">LE NOSTRE PIZZE</p>
-
-        <h2>Pizze</h2>
-
-    </div>
-
-
-    <div class="discover-griglia">
-
-        <div class="discover-card">
-            <span>€6</span>
-            <h3>Margherita</h3>
-            <p>
-                Pomodoro, mozzarella e basilico.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€8</span>
-            <h3>Napoletana</h3>
-            <p>
-                Pomodoro, mozzarella, acciughe e origano.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€8</span>
-            <h3>Siciliana</h3>
-            <p>
-                Pomodoro, mozzarella, olive e ingredienti
-                dal gusto mediterraneo.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€7</span>
-            <h3>Viennese</h3>
-            <p>
-                Pomodoro, mozzarella e würstel.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€7,50</span>
-            <h3>Campagnola</h3>
-            <p>
-                Una pizza dai sapori rustici e genuini.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€9</span>
-            <h3>Capricciosa</h3>
-            <p>
-                Pomodoro, mozzarella e ingredienti
-                ricchi e saporiti.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     SECONDI
-========================= -->
-
-<section class="discover" id="secondi">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">PER ACCOMPAGNARE</p>
-
-        <h2>Secondi</h2>
-
-    </div>
-
-
-    <div class="discover-griglia">
-
-        <div class="discover-card">
-            <span>€12</span>
-            <h3>Frittura</h3>
-            <p>
-                Una selezione di fritti croccanti.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€4,50</span>
-            <h3>Patatine</h3>
-            <p>
-                Patatine fritte croccanti e dorate.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€5</span>
-            <h3>Crocchè</h3>
-            <p>
-                Crocchè di patate croccanti.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     BEVANDE
-========================= -->
-
-<section class="discover" id="bevande">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">DA BERE</p>
-
-        <h2>Bevande</h2>
-
-    </div>
-
-
-    <div class="discover-griglia">
-
-        <div class="discover-card">
-            <span>€2,50</span>
-            <h3>Acqua</h3>
-            <p>
-                Acqua naturale o frizzante.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€3</span>
-            <h3>Bibita</h3>
-            <p>
-                Bibite fresche.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€5</span>
-            <h3>Birra Artigianale</h3>
-            <p>
-                Birra artigianale da accompagnare alla pizza.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     DOLCI
-========================= -->
-
-<section class="discover" id="dolci">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">PER FINIRE</p>
-
-        <h2>Dolci</h2>
-
-    </div>
-
-
-    <div class="discover-griglia">
-
-        <div class="discover-card">
-            <span>€5</span>
-            <h3>Tiramisù</h3>
-            <p>
-                Il classico tiramisù italiano.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€4,50</span>
-            <h3>Panna Cotta</h3>
-            <p>
-                Una crema delicata e vellutata.
-            </p>
-        </div>
-
-        <div class="discover-card">
-            <span>€7</span>
-            <h3>Pizza Dolce</h3>
-            <p>
-                Una proposta dolce ispirata alla nostra pizza.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     GALLERIA
-========================= -->
-
-<section class="galleria" id="galleria">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">SCOPRI PIZZERIA 7</p>
-
-        <h2>La nostra galleria</h2>
-
-    </div>
-
-
-    <div class="galleria-griglia">
-
-
-        <!-- MARGHERITA -->
-
-        <div class="foto-galleria">
-
-            <img
-                src="./img/galleria/margherita.jpg"
-                alt="Pizza Margherita"
-                class="foto-apribile">
-
-        </div>
-
-
-        <!-- NAPOLETANA -->
-
-        <div class="foto-galleria">
-
-            <img
-                src="./img/galleria/napoletana.jpg"
-                alt="Pizza Napoletana con acciughe e origano"
-                class="foto-apribile">
-
-        </div>
-
-
-        <!-- CAPRICCIOSA -->
-
-        <div class="foto-galleria">
-
-            <img
-                src="./img/galleria/capricciosa.jpg"
-                alt="Pizza Capricciosa"
-                class="foto-apribile">
-
-        </div>
-
-
-        <!-- SICILIANA -->
-
-        <div class="foto-galleria">
-
-            <img
-                src="./img/galleria/siciliana.jpg"
-                alt="Pizza Siciliana"
-                class="foto-apribile">
-
-        </div>
-
-
-        <!-- PATATINE -->
-
-        <div class="foto-galleria">
-
-            <img
-                src="./img/galleria/patatine.jpg"
-                alt="Patatine fritte"
-                class="foto-apribile">
-
-        </div>
-
-
-        <!-- TIRAMISÙ -->
-
-        <div class="foto-galleria">
-
-            <img
-                src="./img/galleria/tiramisu.jpg"
-                alt="Tiramisù"
-                class="foto-apribile">
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     RECENSIONI
-========================= -->
-
-<section class="recensioni" id="recensioni">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">DICONO DI NOI</p>
-
-        <h2>Le recensioni</h2>
-
-    </div>
-
-
-    <div class="recensioni-slider">
-
-
-        <div class="recensione attiva">
-
-            <p>
-                "Pizza davvero buona e personale gentile.
-                Tornerò sicuramente."
-            </p>
-
-            <h3>Marco</h3>
-
-        </div>
-
-
-        <div class="recensione">
-
-            <p>
-                "Un ambiente semplice e accogliente.
-                Ottima pizza."
-            </p>
-
-            <h3>Laura</h3>
-
-        </div>
-
-
-        <div class="recensione">
-
-            <p>
-                "Ingredienti di qualità e servizio veloce.
-                Consigliata."
-            </p>
-
-            <h3>Andrea</h3>
-
-        </div>
-
-
-        <div class="recensione">
-
-            <p>
-                "Una bella pizzeria dove passare
-                una serata tranquilla."
-            </p>
-
-            <h3>Francesca</h3>
-
-        </div>
-
-
-        <div class="recensione">
-
-            <p>
-                "Pizza gustosa e prezzi convenienti.
-                Ci tornerò."
-            </p>
-
-            <h3>Luca</h3>
-
-        </div>
-
-
-        <button
-            class="recensione-precedente"
-            aria-label="Recensione precedente">
-            &#10094;
-        </button>
-
-        <button
-            class="recensione-successiva"
-            aria-label="Recensione successiva">
-            &#10095;
-        </button>
-
-    </div>
-
-
-    <div class="recensioni-indicatori">
-
-        <button
-            class="indicatore attivo"
-            aria-label="Vai alla recensione 1">
-        </button>
-
-        <button
-            class="indicatore"
-            aria-label="Vai alla recensione 2">
-        </button>
-
-        <button
-            class="indicatore"
-            aria-label="Vai alla recensione 3">
-        </button>
-
-        <button
-            class="indicatore"
-            aria-label="Vai alla recensione 4">
-        </button>
-
-        <button
-            class="indicatore"
-            aria-label="Vai alla recensione 5">
-        </button>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     CONTATTI
-========================= -->
-
-<section class="contatti" id="contatti">
-
-    <div class="titolo-sezione">
-
-        <p class="sottotitolo">SIAMO QUI PER TE</p>
-
-        <h2>Contattaci</h2>
-
-    </div>
-
-
-    <div class="contatti-griglia">
-
-
-        <div class="contatto">
-
-            <h3>Indirizzo</h3>
-
-            <p>
-                Via Roma 7, Milano
-            </p>
-
-        </div>
-
-
-        <div class="contatto">
-
-            <h3>Telefono</h3>
-
-            <p>
-                <a href="tel:+390212345678">
-                    02 1234 5678
-                </a>
-            </p>
-
-        </div>
-
-
-        <div class="contatto">
-
-            <h3>Email</h3>
-
-            <p>
-                <a href="mailto:info@pizzeria7.it">
-                    info@pizzeria7.it
-                </a>
-            </p>
-
-        </div>
-
-
-        <div class="contatto">
-
-            <h3>Orari</h3>
-
-            <p>
-                Lunedì - Domenica
-            </p>
-
-            <p>
-                12:00 - 00:00
-            </p>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-</main>
-
-
-<!-- =========================
-     LIGHTBOX
-========================= -->
-
-<div id="lightbox" class="lightbox">
-
-    <button
-        id="chiudi-lightbox"
-        class="chiudi-lightbox"
-        aria-label="Chiudi foto">
-        ×
-    </button>
-
-    <img
-        id="foto-lightbox"
-        src=""
-        alt="Foto ingrandita">
-
-</div>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    <div class="footer-contenuto">
-
-
-        <div class="footer-colonna">
-
-            <h3>Pizzeria 7</h3>
-
-            <p>
-                Pizza artigianale, ingredienti selezionati
-                e passione per la tradizione.
-            </p>
-
-        </div>
-
-
-        <div class="footer-colonna">
-
-            <h3>Link</h3>
-
-            <a href="#menu">Menu</a>
-
-            <a href="#pizzeria">
-                La pizzeria
-            </a>
-
-            <a href="#galleria">
-                Galleria
-            </a>
-
-            <a href="#recensioni">
-                Recensioni
-            </a>
-
-            <a href="#contatti">
-                Contatti
-            </a>
-
-        </div>
-
-
-        <div class="footer-colonna">
-
-            <h3>Contatti</h3>
-
-            <p>
-                Via Roma 7, Milano
-            </p>
-
-            <p>
-                02 1234 5678
-            </p>
-
-            <p>
-                info@pizzeria7.it
-            </p>
-
-        </div>
-
-
-    </div>
-
-
-    <div class="footer-fondo">
-
-        <p>
-            © 2026 Pizzeria 7. Tutti i diritti riservati.
-        </p>
-
-    </div>
-
-</footer>
-
-
-<!-- =========================
-     TORNA SU
-========================= -->
-
-<button
-    id="torna-su"
-    aria-label="Torna all'inizio della pagina">
-    ↑
-</button>
-
-
-<script src="./script.js"></script>
-
+    <!-- External script reference from W3C, adapted with Google Gemini -->
+    <script src="script.js" defer></script>
 </body>
 
 </html>
